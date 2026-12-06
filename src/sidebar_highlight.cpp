@@ -1,6 +1,7 @@
 #include <string>
 #include <cmath>
 #include <fmt/core.h>
+#include <fmt/format.h>
 
 #include "sidebar_highlight.hpp"
 #include "config.hpp"
