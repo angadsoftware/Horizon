@@ -78,7 +78,7 @@ jobs:
       - name: Bundle files
         run: |
           mkdir dist
-          cp build/src/Release/big-launcher.exe dist/
+          find build -name "big-launcher.exe" -exec cp {} dist/ \;
           cp build/vcpkg_installed/x64-windows-release/bin/*.dll dist/
           cp -r build/assets dist/
           cp config.ini layout.xml dist/ 2>/dev/null || true
