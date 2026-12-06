@@ -73,10 +73,18 @@ jobs:
           rm assets.zip
 
       - name: Build
-        run: cmake --build build --target package --config ${{ env.CMAKE_BUILD_TYPE }}
+        run: cmake --build build --config ${{ env.CMAKE_BUILD_TYPE }}
+
+      - name: Bundle files
+        run: |
+          mkdir dist
+          cp build/src/Release/big-launcher.exe dist/
+          cp build/vcpkg_installed/x64-windows-release/bin/*.dll dist/
+          cp -r build/assets dist/
+          cp config.ini layout.xml dist/ 2>/dev/null || true
 
       - uses: actions/upload-artifact@v4
         name: Upload package
         with:
           name: Windows build
-          path: build/*.zip
+          path: dist/
